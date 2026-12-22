@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "rust-lang.rust-analyzer",
+        "ms-vscode.cmake-tools",
+        "artificial-necessity.shared-settings-manager",
+        "jnoortheen.nix-ide",
+    ]
+}
