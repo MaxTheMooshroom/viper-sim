@@ -1,0 +1,12 @@
+[package]
+    name = "viper-sim-sys"
+    version.workspace = true
+    edition.workspace = true
+
+    links = "vipersim"
+
+[build-dependencies]
+    bindgen.workspace = true
+
+[dependencies]
+
