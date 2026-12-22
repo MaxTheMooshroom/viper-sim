@@ -5,6 +5,7 @@
     [workspace.package]
         version = "0.1.0"
         edition = "2024"
+        rust-version = "1.100"
 
     [workspace.dependencies]
         bindgen = "0.73.2"
