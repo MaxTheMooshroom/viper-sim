@@ -20,21 +20,33 @@
         {
           systems = lib.systems.flakeExposed;
 
-          imports = [ rust-module.flakeModule ];
+          imports =
+            [
+              ./.nix/modules/flake-parts/nixpkgs
+              ./.nix/modules/flake-parts/libviper.nix
+              rust-module.flakeModule
+            ]
+            ;
 
           rust.toolchain.file = ./rust-toolchain.toml;
 
           perSystem =
-            { self', pkgs, ... }:
+            { self', pkgs, libviper-sim, ... }:
             {
+              nixpkgs.cuda.enable = true;
+
               devShells.default =
                 pkgs.mkShell
                   {
+                    nativeBuildInputs =
+                      libviper-sim.nativeBuildInputs
+                    ++
+                      [ self'.rust-bins ]
+                      ;
+
                     packages =
                       with pkgs;
                       [
-                        self'.rust-bins
-
                         cargo-expand
                         cargo-spellcheck
                         cargo-release
