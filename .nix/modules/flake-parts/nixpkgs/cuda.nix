@@ -14,7 +14,7 @@ in
             [
               {
                 _file = ./cuda.nix;
-                options.nixpkgs.cuda.enable = mkEnableOption "nixpkgs cuda-support";
+                options.nixpkgs.cuda.enable = lib.mkEnableOption "nixpkgs cuda-support";
               }
             ]
             ;
