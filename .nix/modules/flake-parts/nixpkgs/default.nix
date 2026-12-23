@@ -81,47 +81,6 @@ in
         ]
         ;
 
-      # options.nixpkgs =
-      #   {
-      #     overlays =
-      #       mkOption
-      #         {
-      #           type = types.listOf (isOrFunctionTo (isOrFunctionTo types.attrs));
-      #           default = [];
-
-      #           example =
-      #             lib.literalExpression
-      #               ''
-      #                 [
-      #                   (self: super: {
-      #                     openssh = super.openssh.override {
-      #                       hpnSupport = true;
-      #                       kerberos = self.libkrb5;
-      #                     };
-      #                   })
-      #                 ]
-      #               ''
-      #             ;
-
-      #           description =
-      #             ''
-      #               List of overlays to apply to Nixpkgs. This option allows
-      #               modifying the Nixpkgs package set accessed through the
-      #               `pkgs` module argument.
-
-      #               For details, see the
-      #               [Overlays chapter in the Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#chap-overlays).
-
-      #               If the {option}`nixpkgs.pkgs` option is set, overlays
-      #               specified using `nixpkgs.overlays` will be applied after
-      #               the overlays that were already included in `nixpkgs.pkgs`.
-      #             ''
-      #             ;
-      #         }
-      #       ;
-      #   }
-      #   ;
-
       config.nixpkgs =
         {
           localSystem = system;

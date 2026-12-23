@@ -38,24 +38,20 @@ let
     ;
 in
   {
-    options.nixpkgs =
-      {
-        config =
-          mkOption
-            {
-              type = config-type;
-              description =
-                ''
-                  Global configuration for Nixpkgs. The complete list of
-                  [Nixpkgs configuration options](https://nixos.org/manual/nixpkgs/unstable/#sec-config-options-reference)
-                  is in the
-                  [Nixpkgs manual section on global configuration](https://nixos.org/manual/nixpkgs/unstable/#chap-packageconfig).
+    options.nixpkgs.config =
+      mkOption
+        {
+          type = config-type;
+          description =
+            ''
+              Global configuration for Nixpkgs. The complete list of
+              [Nixpkgs configuration options](https://nixos.org/manual/nixpkgs/unstable/#sec-config-options-reference)
+              is in the
+              [Nixpkgs manual section on global configuration](https://nixos.org/manual/nixpkgs/unstable/#chap-packageconfig).
 
-                  Ignored when `nixpkgs.pkgs` is set.
-                ''
-                ;
-            }
-          ;
-      }
+              Ignored when `nixpkgs.pkgs` is set.
+            ''
+            ;
+        }
       ;
   }
