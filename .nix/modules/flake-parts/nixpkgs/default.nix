@@ -1,4 +1,4 @@
-{ inputs, lib, config, ... }:
+{ inputs, lib, ... }:
 let
   isOrFunctionTo = type: lib.types.either type (lib.types.functionTo type);
 
@@ -49,29 +49,30 @@ let
       in
         cases.${toString len} or fallback
     ;
-
-  nixpkgs-module =
-    let
-      modulepath = config.nixpkgs.flake.source + "/nixos/modules/misc/nixpkgs.nix";
-      f = lib.toFunction (import modulepath);
-    in
-      {
-        __functionArgs = lib.functionArgs f;
-        __functor =
-          { __functionArgs, ... }:
-          args:
-          removeAttrByPath
-            (f (builtins.intersectAttrs __functionArgs args))
-            [ "options" "nixpkgs" "config" ]
-        //
-          { _file = modulepath; }
-          ;
-      }
-    ;
 in
 {
   config.perSystem =
     { system, config, ... }:
+    let
+      nixpkgs-module =
+        let
+          modulepath = config.nixpkgs.flake.source + "/nixos/modules/misc/nixpkgs.nix";
+          f = lib.toFunction (import modulepath);
+        in
+          {
+            __functionArgs = lib.functionArgs f;
+            __functor =
+              { __functionArgs, ... }:
+              args:
+              removeAttrByPath
+                (f (builtins.intersectAttrs __functionArgs args))
+                [ "options" "nixpkgs" "config" ]
+            //
+              { _file = modulepath; }
+              ;
+          }
+        ;
+    in
     {
       imports =
         [
