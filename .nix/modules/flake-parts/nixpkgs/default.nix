@@ -81,14 +81,18 @@ in
         ]
         ;
 
-      config.nixpkgs =
+      config =
         {
-          localSystem = system;
-          flake.source = inputs.nixpkgs;
+          _module.args.pkgs = config.nixpkgs.pkgs;
+
+          nixpkgs =
+            {
+              localSystem = system;
+              flake.source = inputs.nixpkgs;
+            }
+            ;
         }
         ;
-
-      _module.args.pkgs = config.nixpkgs.pkgs;
     }
     ;
 }
