@@ -220,6 +220,12 @@ in
                       {
                         type = types.nullOr system-attrs;
                         default = null;
+                        apply =
+                          x:
+                          if    isNull x
+                          then  x
+                          else  lib.systems.elaborate x
+                          ;
                         example = { system = "aarch64-linux"; };
                         description =
                           ''
@@ -256,14 +262,11 @@ in
             if    opt.crossSystem.isDefined && cfg.crossSystem != null
             then
               let
+                base-system = { inherit (cfg) localSystem; };
                 systemArgs =
-                  if    cfg.localSystem != cfg.crossSystem
-                  then
-                    {
-                      localSystem = cfg.buildPlatform;
-                      crossSystem = cfg.hostPlatform;
-                    }
-                  else { localSystem = cfg.hostPlatform; }
+                  if    lib.systems.equals cfg.localSystem cfg.crossSystem
+                  then  base-system // { inherit (cfg) crossSystem; }
+                  else  base-system
                   ;
               in
                 mkNixpkgs
