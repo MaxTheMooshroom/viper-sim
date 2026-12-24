@@ -20,19 +20,19 @@ in
             libs =
               {
                 x11 =
-                  with pkgs.xorg;
+                  with pkgs;
                   [
-                    libX11
-                    libXext
-                    libXi
-                    libXcursor
-                    libXrandr
-                    libXinerama
-                    libXrender
-                    libXfixes
-                    libXxf86vm
-                    libXcomposite
-                    libXdamage
+                    libx11
+                    libxext
+                    libxi
+                    libxcursor
+                    libxrandr
+                    libxinerama
+                    libxrender
+                    libxfixes
+                    libxxf86vm
+                    libxcomposite
+                    libxdamage
                     libxcb
                     xorgproto
                   ]

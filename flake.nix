@@ -6,8 +6,15 @@
       flake-parts.url = "github:hercules-ci/flake-parts";
       flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
 
+      rust-overlay.url = "github:oxalica/rust-overlay";
+
       rust-module.url = "github:MaxTheMooshroom/flake-module-rust";
-      rust-module.inputs.flake-parts.follows = "flake-parts";
+      rust-module.inputs =
+        {
+          flake-parts.follows = "flake-parts";
+          rust-overlay.follows = "rust-overlay";
+        }
+        ;
     }
     ;
 
@@ -22,9 +29,10 @@
 
           imports =
             [
+              rust-module.flakeModule
+
               ./.nix/modules/flake-parts/nixpkgs
               ./.nix/modules/flake-parts/libviper.nix
-              rust-module.flakeModule
             ]
             ;
 
@@ -34,6 +42,8 @@
             { self', pkgs, libviper-sim, ... }:
             {
               nixpkgs.cuda.enable = true;
+
+              packages.hello = self'.rust-bins;
 
               devShells.default =
                 pkgs.mkShell
@@ -58,5 +68,5 @@
             ;
         }
       )
-      ;
+    ;
 }

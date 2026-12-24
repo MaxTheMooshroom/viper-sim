@@ -1,5 +1,12 @@
-{ lib, ... }:
+{ lib, flake-parts-lib, ... }:
 let
+  inherit (lib) flip;
+
+  swap = x: f: f x;
+  turn = f: g: x: f (g x);
+
+  satisfiesAny = turn (flip turn swap) (flip builtins.any);
+
   #? removeAttrByPath :: Set -> [ String ] -> Set;
   removeAttrByPath =
     set: path:
@@ -51,7 +58,43 @@ let
       in
         cases.${toString len} or fallback
     ;
+
+  isOrFunctionTo = type: lib.types.either type (lib.types.functionTo type);
+
+  removeModuleOptionsByPath =
+    modulepath: options:
+    let
+      f = lib.toFunction (import modulepath);
+    in
+      {
+        __functionArgs = lib.functionArgs f;
+        __functor =
+          { __functionArgs, ... }:
+          args:
+          builtins.foldl'
+            removeAttrByPath
+            (f (builtins.intersectAttrs __functionArgs args))
+            options
+        //
+          { _file = modulepath; }
+          ;
+      }
+    ;
+
+  mkPerSystemModule =
+    value:
+    { options.perSystem = flake-parts-lib.mkPerSystemOption value; }
+    ;
 in
   {
-    inherit removeAttrByPath removeAttrsByPath;
+    inherit
+      isOrFunctionTo
+      removeAttrByPath
+      removeAttrsByPath
+      removeModuleOptionsByPath
+      mkPerSystemModule
+      satisfiesAny
+      swap
+      turn
+      ;
   }
